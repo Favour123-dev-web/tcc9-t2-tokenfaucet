@@ -38,7 +38,7 @@ async function handleConnectWallet() {
     // Retrieve previous claims from Supabase
     try {
       const response = await fetch(
-        `http://localhost:5000/api/claims/${wallet.address}`
+        `https://edutoken-faucet-backend.onrender.com/api/claims/${wallet.address}`
       )
 
       const result = await response.json()
@@ -78,7 +78,7 @@ async function handleClaimTokens() {
 
     // Save claim details to Supabase through our backend
     try {
-      const response = await fetch('http://localhost:5000/api/claims', {
+      const response = await fetch('https://edutoken-faucet-backend.onrender.com/api/claims', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
