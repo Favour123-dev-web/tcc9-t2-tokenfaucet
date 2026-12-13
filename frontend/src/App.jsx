@@ -67,6 +67,14 @@ async function handleConnectWallet() {
   }
 }
 
+function handleDisconnectWallet() {
+  setWalletAddress('')
+  setTokenBalance('0.00')
+  setEligibleToClaim(false)
+  setRecentActivity([])
+  setError('')
+}
+
    
 async function handleClaimTokens() {
   try {
@@ -134,18 +142,33 @@ async function handleClaimTokens() {
           <span>EduToken Faucet</span>
         </div>
 
-        <button
-          className="connect-button"
-          onClick={handleConnectWallet}
-          disabled={connecting}
-        >
-          {connecting
-            ? 'Connecting...'
-            : walletAddress
-              ? `${walletAddress.slice(0, 6)}...${walletAddress.slice(-4)}`
-              : 'Connect Wallet'}
-        </button>
-      </header>
+        
+{walletAddress ? (
+  <>
+    <button
+      className="connect-button"
+      disabled={connecting}
+    >
+      {`${walletAddress.slice(0, 6)}...${walletAddress.slice(-4)}`}
+    </button>
+
+    <button
+      className="connect-button"
+      onClick={handleDisconnectWallet}
+    >
+      Disconnect Wallet
+    </button>
+  </>
+) : (
+  <button
+    className="connect-button"
+    onClick={handleConnectWallet}
+    disabled={connecting}
+  >
+    {connecting ? 'Connecting...' : 'Connect Wallet'}
+  </button>
+)}
+</header>
 
       <main className="dashboard">
         <section className="welcome">
